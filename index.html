@@ -29,8 +29,6 @@ body {
     min-height: 100vh;
 }
 
-/* Main application */
-
 .dashboard {
     width: 100%;
     min-height: 100vh;
@@ -138,8 +136,6 @@ body {
     font-size: 15px;
 }
 
-/* Section headings */
-
 .section-heading {
     font-size: 16px;
     font-weight: 650;
@@ -216,7 +212,7 @@ body {
     font-size: 12px;
 }
 
-/* Balance section */
+/* Balance */
 
 .balance-section {
     margin-bottom: 25px;
@@ -276,11 +272,6 @@ body {
     color: #555;
 }
 
-.balance-label svg {
-    width: 19px;
-    height: 19px;
-}
-
 .balance-amount {
     font-size: clamp(34px, 6vw, 48px);
     font-weight: 750;
@@ -310,13 +301,8 @@ body {
 .flag {
     width: 19px;
     height: 19px;
-    border-radius: 50%;
-    background: linear-gradient(
-        to bottom,
-        #b22234 0%, #b22234 35%,
-        white 35%, white 50%,
-        #3c3b6e 50%
-    );
+    flex-shrink: 0;
+    display: block;
 }
 
 .move-money {
@@ -329,13 +315,13 @@ body {
     cursor: pointer;
 }
 
-/* Deel Card */
+/* Card section */
 
-.deel-section {
+.card-section {
     margin-top: 27px;
 }
 
-.deel-card {
+.card-box {
     background: white;
     border: 1px solid var(--border);
     border-radius: 18px;
@@ -347,11 +333,11 @@ body {
     transition: .2s;
 }
 
-.deel-card:hover {
+.card-box:hover {
     box-shadow: 0 8px 25px rgba(0,0,0,.04);
 }
 
-.deel-label {
+.card-label {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -360,13 +346,13 @@ body {
     margin-bottom: 13px;
 }
 
-.deel-label svg {
+.card-label svg {
     width: 20px;
     height: 20px;
     color: #7777e8;
 }
 
-.deel-amount {
+.card-amount {
     font-size: 30px;
     font-weight: 750;
     letter-spacing: -1px;
@@ -461,11 +447,11 @@ body {
         margin: 20px 0;
     }
 
-    .deel-card {
+    .card-box {
         padding: 20px 16px;
     }
 
-    .deel-amount {
+    .card-amount {
         font-size: 26px;
     }
 }
@@ -480,7 +466,7 @@ body {
         min-height: auto;
     }
 
-    .deel-card {
+    .card-box {
         align-items: flex-start;
         flex-direction: column;
     }
@@ -604,9 +590,27 @@ body {
 
                 <div class="currency-row">
 
-                   <div class="currency-badge">
-    🇺🇸 USD
-</div>
+                    <div class="currency-badge">
+                        <svg class="flag" viewBox="0 0 20 20">
+                            <defs>
+                                <clipPath id="flagClip">
+                                    <circle cx="10" cy="10" r="10"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#flagClip)">
+                                <rect width="20" height="20" fill="#ffffff"/>
+                                <rect y="0"     width="20" height="1.54" fill="#b22234"/>
+                                <rect y="3.08"  width="20" height="1.54" fill="#b22234"/>
+                                <rect y="6.16"  width="20" height="1.54" fill="#b22234"/>
+                                <rect y="9.24"  width="20" height="1.54" fill="#b22234"/>
+                                <rect y="12.32" width="20" height="1.54" fill="#b22234"/>
+                                <rect y="15.4"  width="20" height="1.54" fill="#b22234"/>
+                                <rect y="18.46" width="20" height="1.54" fill="#b22234"/>
+                                <rect width="9" height="10.77" fill="#3c3b6e"/>
+                            </g>
+                        </svg>
+                        USD
+                    </div>
 
                     <div class="move-money"
                          onclick="actionMessage('Move money')">
@@ -625,26 +629,26 @@ body {
 
         </section>
 
-        <!-- Deel Card -->
-        <section class="deel-section">
+        <!-- Virtual Card -->
+        <section class="card-section">
 
             <div class="section-heading">
-                Deel Card
+                Virtual Card
             </div>
 
-            <div class="deel-card">
+            <div class="card-box">
 
                 <div>
-                    <div class="deel-label">
+                    <div class="card-label">
                         <svg viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="2">
                             <rect x="2" y="5" width="20" height="14" rx="2"/>
                             <line x1="2" y1="10" x2="22" y2="10"/>
                         </svg>
-                        Deel Card
+                        Virtual Card
                     </div>
 
-                    <div class="deel-amount">$0.00</div>
+                    <div class="card-amount">$0.00</div>
                 </div>
 
                 <button class="add-funds"
